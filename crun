@@ -1,0 +1,62 @@
+#!/bin/bash
+# ──────────────────────────────────────────────────────────────
+# 💡 CRUN — Simple C Compiler & Runner Script
+# ──────────────────────────────────────────────────────────────
+# 🧩 Purpose:
+#   This script lets you quickly compile and run any C file by typing:
+#       crun <filename without extension>
+#   Example:
+#       crun createBinaryTree
+#
+#   It will automatically execute:
+#       gcc createBinaryTree.c -o createBinaryTree && ./createBinaryTree
+#
+# 🚀 Works on:
+#   • Arch Linux
+#   • Ubuntu
+#   • Any other Linux distribution with Bash and GCC installed
+#
+# 📦 Requirements:
+#   1. Make sure GCC is installed:
+#        - Arch:    sudo pacman -S gcc
+#        - Ubuntu:  sudo apt install gcc
+#
+# ⚙️ Installation:
+#   1. Save this file as `crun` (no extension)
+#   2. Make it executable:
+#        chmod +x crun
+#   3. Move it to your PATH (so it works everywhere):
+#        sudo mv crun /usr/local/bin/
+#   4. Now you can run it from any folder like:
+#        crun hello
+#
+# 🧹 Notes:
+#   • If a folder already exists with the same name as your output,
+#     the script will automatically use a safe name like `filename_run`
+#   • Compilation errors are shown normally, just like in GCC
+# ──────────────────────────────────────────────────────────────
+
+
+# ✅ 1. Check if user provided a filename
+if [ -z "$1" ]; then
+  echo "Usage: crun <filename without extension>"
+  exit 1
+fi
+
+file="$1.c"
+output="$1"
+
+# 🚫 2. Prevent conflict if a directory with same name exists
+if [ -d "$output" ]; then
+  echo "⚠️  A directory named '$output' exists. Using temporary name..."
+  output="${output}_run"
+fi
+
+# ⚙️ 3. Compile and run the program
+if gcc "$file" -o "$output"; then
+  echo "🚀 Running $output..."
+  echo "------------------------------"
+  ./"$output"
+else
+  echo "❌ Compilation failed."
+fi
